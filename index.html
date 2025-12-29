@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Sidebar - 你的生产力侧边栏</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Matrix Sidebar</div>
+        <div class="nav-links">
+            <a href="#features">功能</a>
+            <a href="#install">安装教程</a>
+            <a href="https://github.com/FrankSun805/sidebar-extension" target="_blank">GitHub</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="grid-scan-container"></div>
+        <div class="hero-content">
+            <div class="badge">Beta 1.0</div>
+            <h1>释放侧边栏的<br><span class="gradient-text">无限潜力</span></h1>
+            <p class="hero-desc">
+                集成了待办事项、毛毡板照片墙、书签管理的一站式 Chrome 侧边栏助手。<br>
+                优雅的 Hero UI 设计，让你的浏览器焕然一新。
+            </p>
+            <div class="hero-actions">
+                <a href="assets/sidebar-extension.zip" class="btn btn-primary" download>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    下载测试版 (ZIP)
+                </a>
+                <a href="#install" class="btn btn-secondary">查看安装教程</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <img src="assets/image.png" alt="Sidebar Extension Preview" class="hero-image">
+        </div>
+    </header>
+
+    <!-- Features -->
+    <section id="features" class="features">
+        <h2>强大的内置应用</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon">✅</div>
+                <h3>高效待办</h3>
+                <p>轻量级 Todo 管理，支持拖拽排序和快速完成。</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📷</div>
+                <h3>灵感毛毡板</h3>
+                <p>像在真实毛毡板上一样，自由拖拽、展示你的照片和灵感。</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🔖</div>
+                <h3>智能书签</h3>
+                <p>网格化管理常用书签，拖拽整理，一键直达。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation Guide -->
+    <section id="install" class="install-guide">
+        <h2>如何安装测试版？</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h3>下载并解压</h3>
+                <p>点击上方按钮下载 ZIP 包，解压得到 <code>sidebar-extension</code> 文件夹。</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h3>打开开发者模式</h3>
+                <p>在 Chrome 地址栏输入 <code>chrome://extensions</code>，开启右上角的<strong>“开发者模式”</strong>。</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h3>加载扩展</h3>
+                <p>点击左上角的<strong>“加载已解压的扩展程序”</strong>，选择刚才解压的文件夹即可。</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Matrix Sidebar. Built by Frank.</p>
+    </footer>
+
+    <!-- Load Three.js & Postprocessing -->
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/postprocessing@6.33.3/build/postprocessing.min.js"></script>
+    <!-- Load GridScan Component -->
+    <script src="js/grid-scan.js"></script>
+
+    <script>
+        // Init GridScan
+        const container = document.querySelector('.grid-scan-container');
+        if (container && window.GridScan) {
+            new GridScan(container, {
+                sensitivity: 0.55,
+                lineThickness: 1,
+                linesColor: "#1A2634", // Dark subtle blue
+                gridScale: 0.1,
+                scanColor: "#6DA3ED", // Requested Blue
+                scanOpacity: 0.4,
+                enablePost: true,
+                bloomIntensity: 0.6,
+                chromaticAberration: 0.002,
+                noiseIntensity: 0.01
+            });
+        }
+    </script>
+
+</body>
+
+</html>
